@@ -260,7 +260,7 @@ const TrekDetail = () => {
     <main className="td-page">
       <SEO
         title={`${trek.shortTitle} in Nepal`}
-        description={`${trek.duration} ${trek.shortTitle} with Eco Summit. Explore detailed itinerary, interactive route map, seasons, departure dates, FAQs, and transparent pricing.`}
+        description={`${trek.duration} ${trek.shortTitle} with Shangrilla Eco Trek. Explore detailed itinerary, interactive route map, seasons, departure dates, FAQs, and transparent pricing.`}
         path={`/treks/${trek.id}`}
       />
 
@@ -559,7 +559,7 @@ const TrekDetail = () => {
                   <div className="td-field-note">
                     <h4>Transport &amp; Required Permits</h4>
                     <p>
-                      {trek.transport}. Required documentation covers {trek.permits.toLowerCase()}. Eco Summit handles every permit stamp ahead of trailhead arrival.
+                      {trek.transport}. Required documentation covers {trek.permits.toLowerCase()}. Shangrilla Eco Trek handles every permit stamp ahead of trailhead arrival.
                     </p>
                   </div>
                   <div className="td-field-note is-full">
@@ -1007,7 +1007,7 @@ const TrekDetail = () => {
                 Want to shift acclimatization days, add a scenic flight, or combine valleys? Ask our guides who lead this trail every season.
               </p>
               <a
-                href={`https://wa.me/9779851142116?text=${encodeURIComponent(`Hi Eco Summit, I have a question about the ${trek.title}.`)}`}
+                href={`https://wa.me/9779851142116?text=${encodeURIComponent(`Hi Shangrilla Eco Trek, I have a question about the ${trek.title}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="td-whatsapp-link"

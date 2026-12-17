@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../../lib/gsapConfig';
 import { useMotion } from '../../lib/motion';
@@ -18,9 +18,34 @@ const seasonalHighlights = [
 const CinematicZoom = () => {
   const ref = useRef(null);
   const videoRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
-  // Enforce muted inline autoplay when visible and pause offscreen for zero scroll lag
+  // Defer loading /hero_trek.mp4 until near viewport, and pause offscreen
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadVideo(true);
+      return undefined;
+    }
+
+    const loadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          loadObserver.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    loadObserver.observe(node);
+
+    return () => loadObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadVideo) return undefined;
     const video = videoRef.current;
     const node = ref.current;
     if (!video || !node) return undefined;
@@ -39,10 +64,11 @@ const CinematicZoom = () => {
       video.play().catch(() => {});
     };
 
+    video.load();
     tryPlay();
     video.addEventListener('canplay', tryPlay);
 
-    const observer = new IntersectionObserver(
+    const playObserver = new IntersectionObserver(
       ([entry]) => {
         if (!video) return;
         if (entry.isIntersecting) {
@@ -54,12 +80,12 @@ const CinematicZoom = () => {
       { threshold: 0.02 }
     );
 
-    observer.observe(node);
+    playObserver.observe(node);
     return () => {
       video.removeEventListener('canplay', tryPlay);
-      observer.disconnect();
+      playObserver.disconnect();
     };
-  }, []);
+  }, [shouldLoadVideo]);
 
   useMotion(ref, (scope) => {
     const mm = gsap.matchMedia();
@@ -130,14 +156,14 @@ const CinematicZoom = () => {
             ref={videoRef}
             className="cz-media"
             poster="/images/home/prayer-flags-pass.jpg"
-            autoPlay={!prefersReducedMotion()}
+            autoPlay={shouldLoadVideo && !prefersReducedMotion()}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload={shouldLoadVideo ? 'metadata' : 'none'}
             aria-hidden="true"
           >
-            <source src="/hero_trek.mp4" type="video/mp4" />
+            {shouldLoadVideo && <source src="/hero_trek.mp4" type="video/mp4" />}
           </video>
           <div className="cz-shade" />
         </div>

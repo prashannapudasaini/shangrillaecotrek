@@ -232,16 +232,16 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
         >
           <defs>
             <linearGradient id="tdMapBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FBF8EE" />
-              <stop offset="55%" stopColor="#F3EFE2" />
-              <stop offset="100%" stopColor="#EAE3CE" />
+              <stop offset="0%" stopColor="#F9FBFD" />
+              <stop offset="55%" stopColor="#EFF4F9" />
+              <stop offset="100%" stopColor="#E2ECF5" />
             </linearGradient>
             <linearGradient id="tdElevFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#145A3A" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#145A3A" stopOpacity="0.03" />
+              <stop offset="0%" stopColor="#275B89" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#275B89" stopOpacity="0.03" />
             </linearGradient>
             <pattern id="tdTopoGrid" width="46" height="46" patternUnits="userSpaceOnUse">
-              <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(8, 43, 69, 0.05)" strokeWidth="1" />
+              <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(24, 54, 88, 0.06)" strokeWidth="1" />
             </pattern>
           </defs>
 
@@ -249,7 +249,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
           <rect x="0" y="0" width={MAP_W} height={MAP_H} fill="url(#tdTopoGrid)" />
 
           {/* Subtle stylized topographic ridge contours */}
-          <g fill="none" stroke="rgba(130, 108, 72, 0.14)" strokeWidth="1.2">
+          <g fill="none" stroke="rgba(39, 91, 137, 0.13)" strokeWidth="1.2">
             <ellipse cx="460" cy="210" rx="390" ry="185" />
             <ellipse cx="475" cy="195" rx="315" ry="145" />
             <ellipse cx="510" cy="175" rx="235" ry="105" />
@@ -263,7 +263,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
             <path
               d={routeMap.riverPath}
               fill="none"
-              stroke="rgba(23, 97, 140, 0.25)"
+              stroke="rgba(39, 91, 137, 0.26)"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -272,8 +272,8 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
           {/* Surrounding Himalayan peak markers */}
           {routeMap.peaks?.map((peak) => (
             <g key={peak.name} transform={`translate(${peak.x}, ${peak.y})`} className="td-map-peak">
-              <polygon points="0,-10 9,7 -9,7" fill="#082B45" opacity="0.82" />
-              <polygon points="0,-10 4,-2 -4,-2" fill="#FBF9F4" opacity="0.9" />
+              <polygon points="0,-10 9,7 -9,7" fill="#183658" opacity="0.82" />
+              <polygon points="0,-10 4,-2 -4,-2" fill="#F4F7FB" opacity="0.9" />
               <text y="19" textAnchor="middle" className="td-map-peak-name">
                 {peak.name}
               </text>
@@ -287,7 +287,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
           <path
             d={fullPathD}
             fill="none"
-            stroke="#145A3A"
+            stroke="#275B89"
             strokeWidth="2.8"
             strokeOpacity="0.42"
             strokeDasharray="7 5"
@@ -299,7 +299,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
             <path
               d={completedPathD}
               fill="none"
-              stroke="#D99500"
+              stroke="#C93B38"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -338,29 +338,29 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
                 {/* Active pulse halo */}
                 {isSelected && (
                   <>
-                    <circle r="15" fill="rgba(242, 169, 0, 0.24)" className="td-map-pulse" />
-                    <circle r="10" fill="none" stroke="#F2A900" strokeWidth="2" />
+                    <circle r="15" fill="rgba(201, 59, 56, 0.24)" className="td-map-pulse" />
+                    <circle r="10" fill="none" stroke="#E3B63A" strokeWidth="2" />
                   </>
                 )}
 
                 {/* Acclimatization outer ring */}
                 {d.isAcclimatization && !isSelected && (
-                  <circle r="8.5" fill="none" stroke="#17618C" strokeWidth="1.6" strokeDasharray="2.5 2" />
+                  <circle r="8.5" fill="none" stroke="#275B89" strokeWidth="1.6" strokeDasharray="2.5 2" />
                 )}
 
                 {/* Main node marker */}
                 {d.isHighlight ? (
                   <polygon
                     points="0,-8 8,0 0,8 -8,0"
-                    fill={isSelected ? '#F2A900' : isVisited ? '#D99500' : '#082B45'}
+                    fill={isSelected ? '#E3B63A' : isVisited ? '#C93B38' : '#183658'}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                   />
                 ) : (
                   <circle
                     r={isSelected ? 7.2 : 5.2}
-                    fill={isSelected ? '#F2A900' : isVisited ? '#145A3A' : '#FFFFFF'}
-                    stroke={isSelected ? '#082B45' : isVisited ? '#FFFFFF' : '#082B45'}
+                    fill={isSelected ? '#E3B63A' : isVisited ? '#275B89' : '#FFFFFF'}
+                    stroke={isSelected ? '#183658' : isVisited ? '#FFFFFF' : '#183658'}
                     strokeWidth="2"
                   />
                 )}
@@ -372,8 +372,8 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
                   </text>
                 ) : (
                   <g transform={`translate(0, ${d.y < 120 ? 30 : -28})`} className="td-map-active-pill">
-                    <rect x="-78" y="-14" width="156" height="24" rx="12" fill="#082B45" />
-                    <text y="2" textAnchor="middle" fill="#FBF9F4" className="td-map-pill-text">
+                    <rect x="-78" y="-14" width="156" height="24" rx="12" fill="#183658" />
+                    <text y="2" textAnchor="middle" fill="#F4F7FB" className="td-map-pill-text">
                       D{d.day} · {d.shortName} ({d.maxAltitudeM || d.altitudeM}m)
                     </text>
                   </g>
@@ -384,10 +384,10 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
 
           {/* Compass & Corridor watermark inside SVG */}
           <g transform="translate(866, 48)" className="td-map-compass">
-            <circle r="19" fill="rgba(251,249,244,0.88)" stroke="rgba(8,43,69,0.22)" />
-            <polygon points="0,-13 3.5,0 0,-3 -3.5,0" fill="#D99500" />
-            <polygon points="0,13 3.5,0 0,3 -3.5,0" fill="#082B45" opacity="0.45" />
-            <text y="-22" textAnchor="middle" fontSize="9" fontWeight="700" fill="#082B45">
+            <circle r="19" fill="rgba(249,251,253,0.92)" stroke="rgba(24,54,88,0.22)" />
+            <polygon points="0,-13 3.5,0 0,-3 -3.5,0" fill="#C93B38" />
+            <polygon points="0,13 3.5,0 0,3 -3.5,0" fill="#183658" opacity="0.45" />
+            <text y="-22" textAnchor="middle" fontSize="9" fontWeight="700" fill="#183658">
               N
             </text>
           </g>
@@ -420,12 +420,12 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
           aria-label="Synchronized elevation chart across itinerary days"
         >
           {/* Baseline reference lines */}
-          <line x1="28" y1="92" x2={MAP_W - 28} y2="92" stroke="rgba(8,43,69,0.14)" strokeWidth="1" />
-          <line x1="28" y1="54" x2={MAP_W - 28} y2="54" stroke="rgba(8,43,69,0.08)" strokeDasharray="3 4" />
+          <line x1="28" y1="92" x2={MAP_W - 28} y2="92" stroke="rgba(24,54,88,0.14)" strokeWidth="1" />
+          <line x1="28" y1="54" x2={MAP_W - 28} y2="54" stroke="rgba(24,54,88,0.08)" strokeDasharray="3 4" />
 
           {elevationData.areaPath && <path d={elevationData.areaPath} fill="url(#tdElevFill)" />}
           {elevationData.sleepLine && (
-            <path d={elevationData.sleepLine} fill="none" stroke="#145A3A" strokeWidth="2.4" strokeLinecap="round" />
+            <path d={elevationData.sleepLine} fill="none" stroke="#275B89" strokeWidth="2.4" strokeLinecap="round" />
           )}
 
           {/* Vertical marker line at active day */}
@@ -435,7 +435,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
               y1="14"
               x2={elevationData.points[safeIdx].x}
               y2="92"
-              stroke="#D99500"
+              stroke="#C93B38"
               strokeWidth="1.6"
               strokeDasharray="3 2"
             />
@@ -461,7 +461,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
                       y1={pt.ySleep}
                       x2={pt.x}
                       y2={pt.yPeak}
-                      stroke="#D99500"
+                      stroke="#C93B38"
                       strokeWidth="1.5"
                       strokeDasharray="2 2"
                     />
@@ -469,7 +469,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
                       cx={pt.x}
                       cy={pt.yPeak}
                       r={isSelected ? 4.5 : 3}
-                      fill="#F2A900"
+                      fill="#E3B63A"
                       stroke="#FFFFFF"
                       strokeWidth="1.2"
                     />
@@ -479,7 +479,7 @@ const InteractiveRouteMap = ({ routeMap, activeDayIndex, onSelectDay, onJumpToDa
                   cx={pt.x}
                   cy={pt.ySleep}
                   r={isSelected ? 5.5 : 3.4}
-                  fill={isSelected ? '#082B45' : '#145A3A'}
+                  fill={isSelected ? '#183658' : '#275B89'}
                   stroke="#FFFFFF"
                   strokeWidth="1.5"
                 />

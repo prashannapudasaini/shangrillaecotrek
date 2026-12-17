@@ -4,12 +4,12 @@ import { Link } from 'wouter';
 import { treks } from '../../data/treks';
 
 const featuredConfig = [
-  ['everest-base-camp', '/images/everest.jpg', 'Best Seller'],
-  ['annapurna-base-camp', '/images/annapurna.jpg', 'Classic Sanctuary'],
-  ['mardi-himal', '/images/home/rhododendron.jpg', 'Short Ridge'],
-  ['manaslu-circuit', '/images/manaslu.jpg', 'Restricted Circuit'],
-  ['langtang-valley', '/images/langtang.jpg', 'Near Kathmandu'],
-  ['upper-mustang', '/images/home/mustang-cliffs.jpg', 'High Desert'],
+  ['everest-base-camp', '/images/treks/everest-base-camp.jpg', 'Best Seller'],
+  ['annapurna-base-camp', '/images/treks/annapurna-base-camp.jpg', 'Classic Sanctuary'],
+  ['mardi-himal', '/images/treks/mardi-himal.jpg', 'Short Ridge'],
+  ['manaslu-circuit', '/images/treks/manaslu-circuit.jpg', 'Restricted Circuit'],
+  ['langtang-valley', '/images/treks/langtang-valley.jpg', 'Near Kathmandu'],
+  ['upper-mustang', '/images/treks/upper-mustang.jpg', 'High Desert'],
 ];
 
 const featured = featuredConfig

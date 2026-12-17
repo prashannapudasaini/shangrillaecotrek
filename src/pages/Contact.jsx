@@ -41,7 +41,7 @@ const Contact = () => {
     <main>
       <SEO
         title="Contact Himalayan Trek Experts"
-        description="Ask Eco Summit to plan an Everest, Annapurna, Langtang, Manaslu, Bhutan, or Tibet trip that fits your time and interests."
+        description="Ask Shangrilla Eco Trek to plan an Everest, Annapurna, Langtang, Manaslu, Bhutan, or Tibet trip that fits your time and interests."
         path="/contact"
       />
       <section className="page-hero">
@@ -85,9 +85,9 @@ const Contact = () => {
               <div>
                 <h3>Email address</h3>
                 <p>
-                  info@nepalhightrek.com
+                  info@shangrillaecotrek.com
                   <br />
-                  bookings@nepalhightrek.com
+                  bookings@shangrillaecotrek.com
                 </p>
               </div>
             </div>

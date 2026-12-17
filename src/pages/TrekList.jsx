@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link, useSearch } from 'wouter';
 import TrekCard from '../components/shared/TrekCard';
+import NepalAtlasMap from '../components/trek/NepalAtlasMap';
 import { treks } from '../data/treks';
+import { getTrekLevelKey } from '../data/nepalAtlasData';
 import SEO from '../components/SEO';
 
 const getDays = (durationStr) => parseInt(durationStr, 10) || 0;
@@ -18,6 +20,8 @@ const matchesDuration = (trek, duration) => {
 
 const matchesDifficulty = (trek, difficulty) => {
   if (!difficulty || difficulty === 'All') return true;
+  const levelKey = getTrekLevelKey(trek).toLowerCase();
+  if (levelKey === difficulty.toLowerCase()) return true;
   return trek.difficulty.toLowerCase().includes(difficulty.toLowerCase());
 };
 
@@ -31,6 +35,8 @@ const TrekList = () => {
   const [activeFilter, setActiveFilter] = useState(urlRegion);
   const [durationFilter, setDurationFilter] = useState(urlDuration);
   const [difficultyFilter, setDifficultyFilter] = useState(urlDifficulty);
+  const [hoveredTrekId, setHoveredTrekId] = useState(null);
+  const [pinnedTrekId, setPinnedTrekId] = useState(null);
 
   useEffect(() => {
     setActiveFilter(urlRegion);
@@ -63,13 +69,24 @@ const TrekList = () => {
     setActiveFilter('All');
     setDurationFilter('All');
     setDifficultyFilter('All');
+    setPinnedTrekId(null);
+  };
+
+  const handleToggleRegion = (regionName) => {
+    setPinnedTrekId(null);
+    setActiveFilter((prev) => (prev === regionName ? 'All' : regionName));
+  };
+
+  const handleToggleDifficulty = (levelKey) => {
+    setPinnedTrekId(null);
+    setDifficultyFilter(levelKey);
   };
 
   return (
     <main>
       <SEO
         title="Trekking in Nepal · All 37 Guided Packages"
-        description="Compare 37 guided Nepal treks across Everest, Annapurna, Langtang, Manaslu, Mustang, Dhaulagiri, Upper Dolpo, and Kanchenjunga with Eco Summit Treks."
+        description="Compare 37 guided Nepal treks across Everest, Annapurna, Langtang, Manaslu, Mustang, Dhaulagiri, Upper Dolpo, and Kanchenjunga with Shangrilla Eco Trek."
         path="/treks"
       />
       <section className="page-hero">
@@ -144,23 +161,48 @@ const TrekList = () => {
             Showing {filteredTreks.length} of {treks.length} Nepal treks
           </p>
 
-          {filteredTreks.length > 0 ? (
-            <div className="trek-grid">
-              {filteredTreks.map((trek) => (
-                <TrekCard key={trek.id} {...trek} />
-              ))}
+          <div className="trek-atlas-layout">
+            <div className="trek-atlas-list">
+              {filteredTreks.length > 0 ? (
+                <div className="trek-grid">
+                  {filteredTreks.map((trek) => (
+                    <TrekCard
+                      key={trek.id}
+                      {...trek}
+                      isHighlighted={(hoveredTrekId || pinnedTrekId) === trek.id}
+                      onHover={setHoveredTrekId}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <h3>No treks found</h3>
+                  <p>
+                    No itineraries matched that exact combination of region, duration, and difficulty.
+                  </p>
+                  <button className="btn btn-primary" onClick={resetAllFilters}>
+                    View all {treks.length} treks <ArrowUpRight size={15} />
+                  </button>
+                </div>
+              )}
             </div>
-          ) : (
-            <div className="empty-state">
-              <h3>No treks found</h3>
-              <p>
-                No itineraries matched that exact combination of region, duration, and difficulty.
-              </p>
-              <button className="btn btn-primary" onClick={resetAllFilters}>
-                View all {treks.length} treks <ArrowUpRight size={15} />
-              </button>
+
+            <div className="trek-atlas-map-col">
+              <NepalAtlasMap
+                allTreks={treks}
+                visibleTreks={filteredTreks}
+                regionFilter={activeFilter}
+                difficultyFilter={difficultyFilter}
+                hoveredTrekId={hoveredTrekId}
+                pinnedTrekId={pinnedTrekId}
+                onHoverTrek={setHoveredTrekId}
+                onPinTrek={setPinnedTrekId}
+                onToggleRegion={handleToggleRegion}
+                onToggleDifficulty={handleToggleDifficulty}
+                onResetAll={resetAllFilters}
+              />
             </div>
-          )}
+          </div>
 
           <div style={{ marginTop: '4rem', textAlign: 'center' }}>
             <Link to="/contact" className="text-link">

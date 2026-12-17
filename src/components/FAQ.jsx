@@ -5,7 +5,7 @@ import { useMotion } from '../lib/motion';
 
 const faqs = [
   [
-    'Why trek in Nepal with Eco Summit?',
+    'Why trek in Nepal with Shangrilla Eco Trek?',
     'We combine local mountain knowledge, qualified guides, careful route planning, clear pricing, and personal support. Every trip is designed around safety and the needs of the group.',
   ],
   [

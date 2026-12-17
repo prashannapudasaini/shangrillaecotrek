@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Mail, Menu, Phone, X, ArrowUpRight } from 'lucide-react';
-import logo from '../assets/logo.png';
+import { Clock, Menu, Phone, X, ArrowUpRight } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../lib/gsapConfig';
 import RollText from './home/RollText';
 
@@ -22,6 +21,7 @@ const quickTreks = [
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(0);
   const [location] = useLocation();
   const menuRef = useRef(null);
@@ -34,6 +34,7 @@ const Header = () => {
   // Sync hovered preview to current route when opening
   useEffect(() => {
     if (open) {
+      setHasOpened(true);
       const idx = navItems.findIndex((item) => item.path === location);
       if (idx >= 0) setHoveredIdx(idx);
     }
@@ -114,16 +115,16 @@ const Header = () => {
     <header className="site-header">
       <div className="utility-bar">
         <div className="site-container utility-inner">
-          <span><Mail size={12} aria-hidden="true" /> info@nepalhightrek.com</span>
+          <span><Clock size={12} aria-hidden="true" /> Replies within 24 hours</span>
           <span>Local knowledge. Thoughtful pacing. Clear advice.</span>
           <span className="tabular-nums"><Phone size={12} aria-hidden="true" /> +977 9851142116</span>
         </div>
       </div>
 
       <div className="site-container nav-row">
-        <Link to="/" className="brand-mark" aria-label="Eco Summit Treks home">
-          <img className="brand-logo" src={logo} alt="Eco Summit Treks logo" />
-          <span className="brand-word">Eco Summit Treks<small>Himalayan journeys</small></span>
+        <Link to="/" className="brand-mark" aria-label="Shangrilla Eco Trek home">
+          <img className="brand-logo" src="/shangrilla.png" alt="Shangrilla Eco Trek logo" />
+          <span className="brand-word">Shangrilla Eco Trek<small>Himalayan journeys</small></span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -176,8 +177,8 @@ const Header = () => {
         <div className="site-container fs-menu-inner">
           <div className="fs-menu-top">
             <Link to="/" className="brand-mark fs-brand" onClick={() => setOpen(false)}>
-              <img className="brand-logo" src={logo} alt="Eco Summit Treks logo" />
-              <span className="brand-word">Eco Summit Treks<small>Himalayan journeys</small></span>
+              <img className="brand-logo" src="/shangrilla.png" alt="Shangrilla Eco Trek logo" />
+              <span className="brand-word">Shangrilla Eco Trek<small>Himalayan journeys</small></span>
             </Link>
             <button
               ref={closeBtnRef}
@@ -216,16 +217,17 @@ const Header = () => {
 
             <aside className="fs-menu-aside">
               <div className="fs-preview">
-                {navItems.map((item, idx) => (
-                  <img
-                    key={item.path}
-                    src={item.image}
-                    alt=""
-                    className={hoveredIdx === idx ? 'is-active' : ''}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
+                {hasOpened &&
+                  navItems.map((item, idx) => (
+                    <img
+                      key={item.path}
+                      src={item.image}
+                      alt=""
+                      className={hoveredIdx === idx ? 'is-active' : ''}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
                 <div className="fs-preview-cap">
                   <span className="eyebrow">0{hoveredIdx + 1} · {navItems[hoveredIdx].label}</span>
                   <p>{navItems[hoveredIdx].sub}</p>
@@ -252,7 +254,7 @@ const Header = () => {
 
           <div className="fs-menu-foot">
             <span>Thamel, Kathmandu · Nepal, Bhutan &amp; Tibet</span>
-            <span className="tabular-nums">+977 9851142116 · info@nepalhightrek.com</span>
+            <span className="tabular-nums">+977 9851142116 · info@shangrillaecotrek.com</span>
             <Link
               to="/contact"
               className="btn btn-secondary"

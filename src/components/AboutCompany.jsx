@@ -87,7 +87,7 @@ const AboutCompany = () => {
           </h2>
           <div className="prose-copy">
             <p className="about-copy-stagger">
-              Eco Summit creates carefully guided journeys through Nepal, Bhutan, and
+              Shangrilla Eco Trek creates carefully guided journeys through Nepal, Bhutan, and
               Tibet. Our local team combines mountain experience with warm, practical
               service for trekkers of every level.
             </p>

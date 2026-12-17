@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import Hero from '../components/Hero';
 import OverlapManifesto from '../components/home/OverlapManifesto';
 import SignatureTreks from '../components/home/SignatureTreks';
+import TrekLevelsSection from '../components/home/TrekLevelsSection';
 import BrokenMosaic from '../components/home/BrokenMosaic';
 import CinematicZoom from '../components/home/CinematicZoom';
-import JourneyStory from '../components/home/JourneyStory';
 import RegionsSplit from '../components/home/RegionsSplit';
 import DeparturesGuide from '../components/home/DeparturesGuide';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
@@ -34,7 +34,7 @@ const Home = () => {
   return (
     <main className="home-main">
       <SEO
-        title="Eco Summit Treks"
+        title="Shangrilla Eco Trek"
         description="Explore guided Nepal treks, Bhutan tours, Tibet journeys, luxury trips, peak climbs, and private Himalayan adventures with a trusted local team."
         path="/"
       />
@@ -43,11 +43,11 @@ const Home = () => {
         <OverlapManifesto />
         <SignatureTreks />
       </div>
-      <BrokenMosaic />
+      <TrekLevelsSection />
       <CinematicZoom />
-      <JourneyStory />
       <RegionsSplit />
       <DeparturesGuide />
+      <BrokenMosaic />
       <GoogleReviewsSection />
       <StoriesBand />
       <FAQ />

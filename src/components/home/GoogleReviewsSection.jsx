@@ -58,7 +58,7 @@ const GoogleReviewsSection = () => {
               Real feedback from <em>every valley we guide.</em>
             </h2>
             <p className="gr-subtitle">
-              Choose a destination below to read Google reviews written specifically by trekkers who walked that route with Eco Summit Treks.
+              Choose a destination below to read Google reviews written specifically by trekkers who walked that route with Shangrilla Eco Trek.
             </p>
           </div>
 

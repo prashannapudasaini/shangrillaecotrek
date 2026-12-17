@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowUp, ArrowUpRight, Check, Mail, MapPin, Phone } from 'lucide-react';
-import logo from '../assets/logo.png';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -32,11 +31,11 @@ const Footer = () => {
         <svg viewBox="0 0 1440 72" preserveAspectRatio="none" fill="none">
           <path
             d="M0 72 L0 54 L110 42 L205 56 L320 26 L418 46 L520 18 L630 48 L748 12 L845 40 L965 24 L1068 44 L1185 16 L1292 43 L1375 32 L1440 48 L1440 72 Z"
-            fill="#101820"
+            fill="#0F2138"
           />
           <path
             d="M0 54 L110 42 L205 56 L320 26 L418 46 L520 18 L630 48 L748 12 L845 40 L965 24 L1068 44 L1185 16 L1292 43 L1375 32 L1440 48"
-            stroke="rgba(242,169,0,0.38)"
+            stroke="rgba(227,182,58,0.45)"
             strokeWidth="1.2"
           />
         </svg>
@@ -46,9 +45,9 @@ const Footer = () => {
         <div className="footer-top">
           <div className="footer-brand">
             <Link to="/" className="brand-mark">
-              <img className="brand-logo" src={logo} alt="Eco Summit Treks logo" />
+              <img className="brand-logo" src="/shangrilla.png" alt="Shangrilla Eco Trek logo" />
               <span className="brand-word">
-                Eco Summit Treks<small>Himalayan journeys</small>
+                Shangrilla Eco Trek<small>Himalayan journeys</small>
               </span>
             </Link>
             <p className="footer-manifesto">
@@ -114,9 +113,9 @@ const Footer = () => {
                 <Phone size={15} aria-hidden="true" />
                 +977 9851142116
               </a>
-              <a href="mailto:info@nepalhightrek.com" className="footer-contact-link">
+              <a href="mailto:info@shangrillaecotrek.com" className="footer-contact-link">
                 <Mail size={15} aria-hidden="true" />
-                info@nepalhightrek.com
+                info@shangrillaecotrek.com
               </a>
               <span className="footer-hours tabular-nums">
                 Sun – Fri · 08:00 – 18:00 NPT
@@ -164,7 +163,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Eco Summit Treks &amp; Himalayan Adventures
+            © {new Date().getFullYear()} Shangrilla Eco Trek
             <span aria-hidden="true"> · </span>
             Registered in Nepal
           </span>

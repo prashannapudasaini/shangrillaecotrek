@@ -11,7 +11,7 @@ const Destination = () => (
   <main>
     <SEO
       title="Nepal Trekking Regions · 8 Himalayan Destinations"
-      description="Explore Everest, Annapurna, Langtang, Manaslu, Mustang, Dhaulagiri, Upper Dolpo, and Kanchenjunga trekking regions with Eco Summit Treks."
+      description="Explore Everest, Annapurna, Langtang, Manaslu, Mustang, Dhaulagiri, Upper Dolpo, and Kanchenjunga trekking regions with Shangrilla Eco Trek."
       path="/destinations"
     />
     <section className="page-hero">

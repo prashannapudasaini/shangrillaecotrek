@@ -11,15 +11,6 @@ const departures = [
   { trek: 'Manaslu Circuit', start: 'Nov 01, 2026', end: 'Nov 18, 2026', duration: '18 Days', price: '$1,350', type: 'Small Group', spots: 'Available' },
 ];
 
-const guides = [
-  ['Booking Your Trip', 'Share your dates, preferred route, group size, and fitness level. We send a clear itinerary and full price before you confirm.'],
-  ['Visa and Arrival', 'Most visitors receive a tourist visa on arrival at Kathmandu airport. Keep a valid passport and passport photo, or pre-register online.'],
-  ['Best Trekking Seasons', 'Spring (Mar–May) and autumn (Sep–Nov) bring stable skies. Winter suits lower valleys, while Mustang works through the monsoon.'],
-  ['Packing Essentials', 'Pack layered warm insulation, waterproof shell, broken-in boots, daypack, sunglasses, headlamp, and a refillable bottle.'],
-  ['Drinking Water', 'Use purification tablets or a filter along the trail. It lowers cost and removes single-use plastic from mountain villages.'],
-  ['Money and Insurance', 'Carry Nepalese rupees for trail extras. Travel insurance covering high-altitude medical evacuation is required for every trek.'],
-];
-
 const DeparturesGuide = () => {
   const ref = useRef(null);
 
@@ -94,30 +85,6 @@ const DeparturesGuide = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="dg-guide-block" id="guide">
-          <div className="dg-guide-head">
-            <div>
-              <span className="eyebrow">Before you go</span>
-              <h3 className="dg-guide-title" data-split="lines">
-                Practical <em>Travel Guide.</em>
-              </h3>
-            </div>
-            <p className="dg-intro" data-split="words">
-              Clear answers on permits, seasons, gear, and insurance before your flight lands in Kathmandu.
-            </p>
-          </div>
-
-          <div className="dg-guide-grid" data-stagger>
-            {guides.map(([title, desc], idx) => (
-              <article className="dg-guide-card" key={title}>
-                <span className="eyebrow tabular-nums">0{idx + 1}</span>
-                <h4>{title}</h4>
-                <p>{desc}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

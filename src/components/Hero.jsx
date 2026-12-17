@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Compass, Mountain, Play, Wind, X } from 'lucide-react';
 import { Link } from 'wouter';
-import heroDawn from '../assets/images/hero_himalayan_dawn_1796537771303.jpg';
 import {
   canHover,
   gsap,
@@ -94,6 +93,9 @@ const Hero = () => {
       return undefined;
     }
 
+    let streakTween;
+    let orbTween;
+
     const ctx = gsap.context(() => {
       // 1. Staggered editorial entrance
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -133,7 +135,7 @@ const Hero = () => {
         if (streak) {
           gsap.set(streak, { strokeDasharray: `84 ${total}`, strokeDashoffset: 84, opacity: 0 });
           gsap.to(streak, { opacity: 0.9, duration: 0.5, delay: 1.9 });
-          gsap.to(streak, {
+          streakTween = gsap.to(streak, {
             strokeDashoffset: -total,
             duration: 5.5,
             delay: 1.9,
@@ -145,7 +147,7 @@ const Hero = () => {
         if (orb && MotionPathPlugin) {
           gsap.set(orb, { opacity: 0 });
           gsap.to(orb, { opacity: 1, duration: 0.5, delay: 1.8 });
-          gsap.to(orb, {
+          orbTween = gsap.to(orb, {
             motionPath: {
               path,
               align: path,
@@ -195,8 +197,33 @@ const Hero = () => {
       }
     }, heroRef);
 
+    // Pause infinite hero animations when scrolled offscreen for 60fps scrolling
+    const offscreenObs =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const visible = entry.isIntersecting;
+              hero.classList.toggle('is-offscreen', !visible);
+              if (visible) {
+                streakTween?.resume();
+                orbTween?.resume();
+              } else {
+                streakTween?.pause();
+                orbTween?.pause();
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    offscreenObs?.observe(hero);
+
     // 4. Multi-layer mouse-movement parallax (desktop fine pointers only)
-    if (!canHover()) return () => ctx.revert();
+    if (!canHover()) {
+      return () => {
+        offscreenObs?.disconnect();
+        ctx.revert();
+      };
+    }
 
     const qSkyX = gsap.quickTo(skyRef.current, 'x', { duration: 0.85, ease: 'power3.out' });
     const qSkyY = gsap.quickTo(skyRef.current, 'y', { duration: 0.85, ease: 'power3.out' });
@@ -236,6 +263,7 @@ const Hero = () => {
     hero.addEventListener('pointerleave', onPointerLeave);
 
     return () => {
+      offscreenObs?.disconnect();
       hero.removeEventListener('pointermove', onPointerMove);
       hero.removeEventListener('pointerleave', onPointerLeave);
       ctx.revert();
@@ -319,10 +347,11 @@ const Hero = () => {
       {/* Layer 3: Lone trekker on rocky ridge facing dramatic Himalayan massif */}
       <div ref={sceneRef} className="ch-layer ch-layer-scene" aria-hidden="true">
         <img
-          src="/images/manaslu.jpg"
+          src="/images/hero.jpg"
           alt="Lone trekker standing on a rocky Himalayan ridge facing snow-covered peaks"
           loading="eager"
           decoding="async"
+          fetchPriority="high"
         />
       </div>
 
@@ -337,9 +366,9 @@ const Hero = () => {
       >
         <defs>
           <linearGradient id="chMistGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#082B45" stopOpacity="0.45" />
-            <stop offset="55%" stopColor="#17618C" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#082B45" stopOpacity="0" />
+            <stop offset="0%" stopColor="#183658" stopOpacity="0.45" />
+            <stop offset="55%" stopColor="#275B89" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#183658" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -400,7 +429,7 @@ const Hero = () => {
             {/* Mobile/tablet integrated mountain backdrop when stacked */}
             <img
               className="ch-stage-mobile-img"
-              src="/images/manaslu.jpg"
+              src="/images/hero.jpg"
               alt="Lone trekker standing on a rocky Himalayan ridge facing snow-covered peaks"
               loading="eager"
               decoding="async"
@@ -422,9 +451,9 @@ const Hero = () => {
                   </feMerge>
                 </filter>
                 <radialGradient id="chOrbGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#FFF4CE" stopOpacity="1" />
-                  <stop offset="45%" stopColor="#F2A900" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#F2A900" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#FDF5D6" stopOpacity="1" />
+                  <stop offset="45%" stopColor="#E3B63A" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#E3B63A" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
@@ -432,7 +461,7 @@ const Hero = () => {
               <path
                 ref={trailGlowRef}
                 d={TRAIL_PATH}
-                stroke="rgba(242, 169, 0, 0.36)"
+                stroke="rgba(227, 182, 58, 0.36)"
                 strokeWidth="7"
                 strokeLinecap="round"
                 filter="url(#chTrailGlowFilter)"
@@ -442,7 +471,7 @@ const Hero = () => {
               <path
                 ref={trailPathRef}
                 d={TRAIL_PATH}
-                stroke="#FFE2A3"
+                stroke="#F8E29D"
                 strokeWidth="2.1"
                 strokeLinecap="round"
               />
@@ -451,7 +480,7 @@ const Hero = () => {
               <path
                 ref={trailStreakRef}
                 d={TRAIL_PATH}
-                stroke="#FFF7DF"
+                stroke="#FEF7DF"
                 strokeWidth="3.2"
                 strokeLinecap="round"
               />
@@ -470,14 +499,14 @@ const Hero = () => {
                       cx={node.cx}
                       cy={node.cy}
                       r={node.r * 3.1}
-                      fill="rgba(242, 169, 0, 0.24)"
+                      fill="rgba(227, 182, 58, 0.24)"
                     />
                     <circle
                       className="ch-node-ring"
                       cx={node.cx}
                       cy={node.cy}
                       r={node.r * 1.9}
-                      stroke="rgba(255, 226, 163, 0.65)"
+                      stroke="rgba(248, 226, 157, 0.68)"
                       strokeWidth="1.1"
                     />
                     <circle
@@ -485,8 +514,8 @@ const Hero = () => {
                       cx={node.cx}
                       cy={node.cy}
                       r={node.r}
-                      fill="#F2A900"
-                      stroke="#FFF6DB"
+                      fill="#E3B63A"
+                      stroke="#FDF5D6"
                       strokeWidth="1.4"
                     />
                   </g>
@@ -579,7 +608,7 @@ const Hero = () => {
             <div className="ch-modal-head">
               <span className="ch-modal-title">
                 <span className="ch-modal-dot" aria-hidden="true" />
-                Eco Summit · Experience the Himalayas
+                Shangrilla Eco Trek · Experience the Himalayas
               </span>
               <button
                 ref={modalCloseRef}
@@ -597,7 +626,8 @@ const Hero = () => {
               <video
                 ref={modalVideoRef}
                 src="/hero_trek.mp4"
-                poster={heroDawn}
+                poster="/images/hero.jpg"
+                preload="none"
                 controls
                 autoPlay={!prefersReducedMotion()}
                 playsInline

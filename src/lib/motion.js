@@ -102,15 +102,13 @@ export function initReveals(scope) {
   q('[data-blur]').forEach((el) => {
     gsap.fromTo(
       el,
-      { opacity: 0, filter: 'blur(12px)', y: 14 },
+      { opacity: 0, y: 16 },
       {
         opacity: 1,
-        filter: 'blur(0px)',
         y: 0,
-        duration: 1.1,
-        ease: 'power2.out',
+        duration: 0.75,
+        ease: 'power3.out',
         delay: parseFloat(el.dataset.blur) || 0,
-        clearProps: 'filter',
         scrollTrigger: once(el, 'top 90%'),
       }
     );

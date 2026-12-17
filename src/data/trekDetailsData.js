@@ -609,7 +609,7 @@ const TREK_DETAILS = {
     },
     reviews: [
       { id: 'ebc-r1', name: 'Hannah Lindqvist', country: 'Sweden', date: 'October 2026', tripType: 'Small Group · 6 guests', rating: 5, title: 'Zero altitude headaches thanks to calm pacing above Namche', body: 'Lakpa checked our oxygen saturation every evening and kept our climb from Tengboche to Dingboche super unhurried. Standing on Kala Patthar at sunrise was emotional, and every teahouse room was pre-booked before we even arrived.' },
-      { id: 'ebc-r2', name: 'David & Claire Bennett', country: 'United Kingdom', date: 'April 2026', tripType: 'Private Couple Departure', rating: 5, title: 'Seamless Manthali transfer & honest advice on gear', body: 'Other operators glossed over the Ramechhap flight switch; Eco Summit briefed us two weeks out and handled the van smoothly. Their Kathmandu gear check stopped us overpacking by half a duffel.' },
+      { id: 'ebc-r2', name: 'David & Claire Bennett', country: 'United Kingdom', date: 'April 2026', tripType: 'Private Couple Departure', rating: 5, title: 'Seamless Manthali transfer & honest advice on gear', body: 'Other operators glossed over the Ramechhap flight switch; Shangrilla Eco Trek briefed us two weeks out and handled the van smoothly. Their Kathmandu gear check stopped us overpacking by half a duffel.' },
       { id: 'ebc-r3', name: 'Rohan Deshmukh', country: 'Singapore', date: 'November 2025', tripType: 'Solo Joined Group', rating: 5, title: 'Felt like trekking with family rather than a tour bus', body: 'Our porters Nima and Pasang were looked after properly—warm boots, proper coats, fair load weight. Reaching the Khumbu Icefall side by side felt unforgettable.' },
       { id: 'ebc-r4', name: 'Martin Krenn', country: 'Austria', date: 'March 2026', tripType: 'Private 4-Friend Group', rating: 4.8, title: 'Great backup plan when Lukla cloud rolled in', body: 'We lost half a day waiting in Lukla on the way out and our team rebooked flights and hotel rooms calmly with zero stress. Thoroughly organized.' },
     ],
@@ -642,7 +642,7 @@ const TREK_DETAILS = {
     video: { src: '/hero_trek.mp4', poster: '/images/annapurna.jpg', title: 'Sanctuary Trail Reel', subtitle: 'Moving scenes from terraced foothills to the 360-degree amphitheatre of Annapurna Base Camp.', duration: '0:42' },
     permitsList: [
       { name: 'Annapurna Conservation Area Permit (ACAP)', note: 'Supports biodiversity & trail upkeep across the entire Annapurna range.' },
-      { name: 'TIMS Card (Trekkers’ Information Management System)', note: 'Registered electronically through Eco Summit before leaving Kathmandu or Pokhara.' },
+      { name: 'TIMS Card (Trekkers’ Information Management System)', note: 'Registered electronically through Shangrilla Eco Trek before leaving Kathmandu or Pokhara.' },
     ],
     routeMap: {
       subtitle: 'Modi Khola Corridor · Nayapul / Ghandruk → Annapurna Sanctuary',
@@ -694,7 +694,7 @@ const TREK_DETAILS = {
       { id: 'abc-r1', name: 'Rachel & Tom Miller', country: 'Australia', date: 'April 2026', tripType: 'Private Couple Trek', rating: 5, title: 'Rhododendrons, hot springs, and an unforgettable 4,130m dawn', body: 'Everything felt measured and relaxed. Our guide Bikram knew every teahouse family from Ghandruk to MBC by name, and the soak at Jhinu hot springs on the way down saved our legs!' },
       { id: 'abc-r2', name: 'Keiko Takahashi', country: 'Japan', date: 'November 2025', tripType: 'Small Group · 5 guests', rating: 5, title: 'Ideal first Himalayan trek without flight anxiety', body: 'Driving to the trailhead meant zero Lukla-style weather cancellations. Reaching Machhapuchhre Base Camp right at afternoon light felt like walking into a cathedral of ice.' },
       { id: 'abc-r3', name: 'Daniel O’Connor', country: 'Ireland', date: 'October 2026', tripType: 'Small Group · 8 guests', rating: 5, title: 'Transparent pricing and brilliant local hospitality', body: 'Not a single surprise fee on the trail. Porters carried our duffels cheerfully and our guide spotted monal pheasants and Himalayan tahr above Deurali.' },
-      { id: 'abc-r4', name: 'Priya Nair', country: 'India', date: 'March 2026', tripType: 'Family · 4 guests', rating: 4.9, title: 'Thoughtful adjustments for my parents in Ghandruk', body: 'We added an afternoon in Ghandruk so nobody felt rushed up the stairs. Eco Summit planned our custom pace effortlessly.' },
+      { id: 'abc-r4', name: 'Priya Nair', country: 'India', date: 'March 2026', tripType: 'Family · 4 guests', rating: 4.9, title: 'Thoughtful adjustments for my parents in Ghandruk', body: 'We added an afternoon in Ghandruk so nobody felt rushed up the stairs. Shangrilla Eco Trek planned our custom pace effortlessly.' },
     ],
   },
 
@@ -779,7 +779,7 @@ const TREK_DETAILS = {
       ],
     },
     reviews: [
-      { id: 'man-r1', name: 'Sebastien Moreau', country: 'France', date: 'October 2026', tripType: 'Solo Joined Small Group', rating: 5, title: 'Matched seamlessly as a solo traveler—zero crowds above Lho', body: 'Eco Summit paired me with two German hikers so our restricted permit went smoothly. Walking up to Pungyen Monastery in total silence under Manaslu was the highlight of three trips to Nepal.' },
+      { id: 'man-r1', name: 'Sebastien Moreau', country: 'France', date: 'October 2026', tripType: 'Solo Joined Small Group', rating: 5, title: 'Matched seamlessly as a solo traveler—zero crowds above Lho', body: 'Shangrilla Eco Trek paired me with two German hikers so our restricted permit went smoothly. Walking up to Pungyen Monastery in total silence under Manaslu was the highlight of three trips to Nepal.' },
       { id: 'man-r2', name: 'Elena & Mark Kovacs', country: 'Canada', date: 'November 2025', tripType: 'Private 2-Person Trek', rating: 5, title: 'Smart early start across Larkya La beat the afternoon wind', body: 'Dorje got us moving with hot porridge at 3:45 AM and checked the snow slope carefully with microspikes on the Bimthang descent. Never felt rushed once.' },
       { id: 'man-r3', name: 'Niels Verhoeven', country: 'Netherlands', date: 'April 2026', tripType: 'Small Group · 6 guests', rating: 4.9, title: 'Authentic Nubri villages before roads reach too far', body: 'Crossing the cantilevered Yaru bridge and arriving into stone Samdo felt worlds apart from commercial routes. Including the Kathmandu buffer day gave us huge peace of mind.' },
       { id: 'man-r4', name: 'Grace Tan', country: 'New Zealand', date: 'October 2025', tripType: 'Private 3-Friend Group', rating: 5, title: 'Local insight made every monastery visit special', body: 'Our guide knew the resident monks at Lho and taught us proper etiquette around mani walls. Every single permit was laminated and ready before breakfast.' },
@@ -947,7 +947,7 @@ const TREK_DETAILS = {
     reviews: [
       { id: 'ac-r1', name: 'Oliver Schmidt', country: 'Germany', date: 'October 2026', tripType: 'Small Group · 6 guests', rating: 5, title: 'Upper Pisang & Ghyaru ridge made the entire trip', body: 'Other groups took the low road from Pisang while Pemba took us up through Ghyaru—probably the single greatest balcony trail I have ever walked. Thorong La went like clockwork.' },
       { id: 'ac-r2', name: 'Tessa Campbell', country: 'New Zealand', date: 'November 2025', tripType: 'Private 2-Person Trek', rating: 5, title: 'Watching two worlds collide across one pass', body: 'Pine trees on Monday, Tibetan stone roofs in Manang, snow at 5,416m, and red canyon apple orchards by lunch in Muktinath. Adding the Pokhara lake day at the end was spot on.' },
-      { id: 'ac-r3', name: 'Arjun Malhotra', country: 'United Kingdom', date: 'April 2026', tripType: 'Small Group · 7 guests', rating: 4.9, title: 'Smart road bypass kept us on real walking trails', body: 'Glad Eco Summit started us at Dharapani and used the forest NATT paths. Zero road dust and great pacing into Manang.' },
+      { id: 'ac-r3', name: 'Arjun Malhotra', country: 'United Kingdom', date: 'April 2026', tripType: 'Small Group · 7 guests', rating: 4.9, title: 'Smart road bypass kept us on real walking trails', body: 'Glad Shangrilla Eco Trek started us at Dharapani and used the forest NATT paths. Zero road dust and great pacing into Manang.' },
       { id: 'ac-r4', name: 'Camille Laurent', country: 'Switzerland', date: 'October 2025', tripType: 'Solo Joined Group', rating: 5, title: 'Caring crew at Thorong Phedi', body: 'When one teammate felt mild nausea at 4,500m our guide immediately managed hydration, paced her slowly, and got everyone safely across with huge smiles.' },
     ],
   },
@@ -1108,7 +1108,7 @@ const TREK_DETAILS = {
     },
     reviews: [
       { id: 'mar-r1', name: 'Noah Lindholm', country: 'Denmark', date: 'November 2025', tripType: 'Private Solo Trek', rating: 5, title: 'Walking above a literal sea of clouds at Badal Danda', body: 'Waking above a flat sea of morning fog while Machhapuchhre caught pink light above High Camp was unreal. Descending via Siding made a perfect loop without retracing a single step.' },
-      { id: 'mar-r2', name: 'Sarah & Jake Cooper', country: 'USA', date: 'April 2026', tripType: 'Private Couple Trek', rating: 5, title: 'Crimson blossoms everywhere and a brilliant guide', body: 'We had 7 spare days between work trips and Eco Summit tailored Pokhara pickup to drop-off seamlessly. Our guide set an easy morning pace that got us first to the 4,500m flags.' },
+      { id: 'mar-r2', name: 'Sarah & Jake Cooper', country: 'USA', date: 'April 2026', tripType: 'Private Couple Trek', rating: 5, title: 'Crimson blossoms everywhere and a brilliant guide', body: 'We had 7 spare days between work trips and Shangrilla Eco Trek tailored Pokhara pickup to drop-off seamlessly. Our guide set an easy morning pace that got us first to the 4,500m flags.' },
       { id: 'mar-r3', name: 'Toby Wilkinson', country: 'United Kingdom', date: 'March 2026', tripType: 'Small Group · 4 guests', rating: 4.9, title: 'Big-mountain drama without two-week logistics', body: 'Cannot beat the ratio of dramatic ridge scenery to travel days. Cozy teahouses, honest local pricing, zero complaints.' },
       { id: 'mar-r4', name: 'Amina Al-Mansoor', country: 'UAE', date: 'October 2026', tripType: 'Private 3-Friend Group', rating: 5, title: 'Respectful support and attentive care', body: 'Our guide kept checking our hydration and pacing toward the rocky viewpoint ridge so we never felt breathless.' },
     ],
@@ -1284,7 +1284,7 @@ const TREK_DETAILS = {
     reviews: [
       { id: 'tsum-r1', name: 'Beatrice Holm', country: 'Norway', date: 'October 2026', tripType: 'Private 2-Person Trek', rating: 5, title: 'Stepping straight into a peaceful Tibetan sanctuary', body: 'We walked entire mornings without meeting another foreign trekker. Sitting with nuns at Rachen Gompa while buckwheat turned red outside was profoundly moving.' },
       { id: 'tsum-r2', name: 'Kenji Watanabe', country: 'Japan', date: 'April 2026', tripType: 'Small Group · 4 guests', rating: 5, title: 'All the remote drama without extreme 5,400m exhaustion', body: 'I wanted real Himalayan isolation at 3,700m rather than fighting frostbite at 5,500m. Our guide Karma grew up near Gorkha and knew every family personally.' },
-      { id: 'tsum-r3', name: 'Miriam Strauss', country: 'Austria', date: 'November 2025', tripType: 'Solo Joined Small Group', rating: 4.9, title: 'Honest logistics & effortless restricted permit matching', body: 'Eco Summit paired me cleanly with three lovely trekkers. Simple homestay dinners around the wood stove beat five-star hotels any day.' },
+      { id: 'tsum-r3', name: 'Miriam Strauss', country: 'Austria', date: 'November 2025', tripType: 'Solo Joined Small Group', rating: 4.9, title: 'Honest logistics & effortless restricted permit matching', body: 'Shangrilla Eco Trek paired me cleanly with three lovely trekkers. Simple homestay dinners around the wood stove beat five-star hotels any day.' },
       { id: 'tsum-r4', name: 'Peter & Anne Vance', country: 'Australia', date: 'October 2025', tripType: 'Private Couple Trek', rating: 5, title: 'Fresh buckwheat pancakes and respectful cultural guidance', body: 'Knowing local etiquette before stepping into Milarepa’s cave and Mu Gompa made us feel welcomed rather than intrusive.' },
     ],
   },
@@ -1368,9 +1368,9 @@ const TREK_DETAILS = {
       ],
     },
     reviews: [
-      { id: 'mus-r1', name: 'Dr. Catherine Patel', country: 'United Kingdom', date: 'July 2026', tripType: 'Private 2-Person Trek', rating: 5, title: 'Dry canyon sunshine in mid-July while Pokhara poured', body: 'Going in July was genius—hardly another trekker inside Lo Manthang, red canyons glowing under blue skies, and Eco Summit kept us completely off the dirt road via Ghar Gompa and Chhoser.' },
+      { id: 'mus-r1', name: 'Dr. Catherine Patel', country: 'United Kingdom', date: 'July 2026', tripType: 'Private 2-Person Trek', rating: 5, title: 'Dry canyon sunshine in mid-July while Pokhara poured', body: 'Going in July was genius—hardly another trekker inside Lo Manthang, red canyons glowing under blue skies, and Shangrilla Eco Trek kept us completely off the dirt road via Ghar Gompa and Chhoser.' },
       { id: 'mus-r2', name: 'Tomasz Kowalski', country: 'Poland', date: 'May 2026', tripType: 'Tiji Festival Group · 6 guests', rating: 5, title: 'Tiji masked dances inside the old king’s courtyard', body: 'Everything about the $500 RAP permit felt seamless—original passports collected smoothly, authentic courtyard inns booked early, and front-row vantage for Tiji festival rituals.' },
-      { id: 'mus-r3', name: 'Natalie & Paul Becker', country: 'USA', date: 'October 2025', tripType: 'Private Couple Trek', rating: 4.9, title: 'Backup jeep saved our connection when Jomsom clouds moved in', body: 'When morning fog delayed Jomsom flights on our return, Eco Summit immediately pivoted to a private 4WD down the Kali Gandaki gorge so we didn’t miss our international flight.' },
+      { id: 'mus-r3', name: 'Natalie & Paul Becker', country: 'USA', date: 'October 2025', tripType: 'Private Couple Trek', rating: 4.9, title: 'Backup jeep saved our connection when Jomsom clouds moved in', body: 'When morning fog delayed Jomsom flights on our return, Shangrilla Eco Trek immediately pivoted to a private 4WD down the Kali Gandaki gorge so we didn’t miss our international flight.' },
       { id: 'mus-r4', name: 'Soren Lindqvist', country: 'Sweden', date: 'September 2026', tripType: 'Small Group · 5 guests', rating: 5, title: 'Feels more like medieval Tibet than anywhere else in Nepal', body: 'Drakmar’s red fluted cliffs and 15th-century monastery murals completely blew us away.' },
     ],
   },
@@ -1564,7 +1564,7 @@ const buildDynamicPermits = (trek) => {
     list.push({ name: 'Chitwan National Park & Heritage Site Permits', note: 'Full conservation safari entry inside UNESCO lowland wildlife wetlands.' });
   }
   if (/TIMS/i.test(p) || list.length === 0) {
-    list.push({ name: 'TIMS Safety Registration & Local Trail Permits', note: 'Official digital trekker registry managed cleanly by Eco Summit Treks before departure.' });
+    list.push({ name: 'TIMS Safety Registration & Local Trail Permits', note: 'Official digital trekker registry managed cleanly by Shangrilla Eco Trek before departure.' });
   }
   return list.slice(0, 3);
 };
@@ -1676,7 +1676,7 @@ const buildDynamicTrekDetail = (trek) => {
       isHighlight,
       x: Math.max(66, Math.min(845, x)),
       y: Math.max(84, Math.min(374, y)),
-      details: `${rawDesc} Your Eco Summit Treks guide monitors pacing, hydration, and local trail weather along the ${trek.region} corridor so every arrival feels relaxed and unhurried.`,
+      details: `${rawDesc} Your Shangrilla Eco Trek guide monitors pacing, hydration, and local trail weather along the ${trek.region} corridor so every arrival feels relaxed and unhurried.`,
     };
   });
 
@@ -1734,7 +1734,7 @@ const buildDynamicTrekDetail = (trek) => {
     },
     {
       category: 'Permits & Team',
-      q: 'Does Eco Summit Treks arrange all required permits and guides?',
+      q: 'Does Shangrilla Eco Trek arrange all required permits and guides?',
       a: `Yes. Every listed price covers ${trek.permits.toLowerCase()}, plus a licensed English-speaking Nepali leader and fair-load porter support arranged before leaving Kathmandu.`,
     },
     ...(isHeli

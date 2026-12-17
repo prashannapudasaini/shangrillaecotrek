@@ -13,11 +13,19 @@ const TrekCard = ({
   difficulty,
   accommodation,
   description,
+  isHighlighted = false,
+  onHover,
 }) => {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <article className="trek-card">
+    <article
+      className={`trek-card ${isHighlighted ? 'is-map-highlighted' : ''}`}
+      onMouseEnter={onHover ? () => onHover(id) : undefined}
+      onMouseLeave={onHover ? () => onHover(null) : undefined}
+      onFocus={onHover ? () => onHover(id) : undefined}
+      onBlur={onHover ? () => onHover(null) : undefined}
+    >
       <Link to={`/treks/${id}`} className="trek-card-media" aria-label={`View ${title}`}>
         {!loaded && <div className="img-skeleton" aria-hidden="true" />}
         <img

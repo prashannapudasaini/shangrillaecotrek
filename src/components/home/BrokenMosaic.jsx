@@ -118,8 +118,8 @@ const BrokenMosaic = () => {
         .to(captions, { y: 0, opacity: 1, duration: 0.22, stagger: 0.03, ease: 'power2.out' }, 0.72)
         .fromTo(
           grid,
-          { boxShadow: '0 0 0 1px rgba(242,169,0,0)' },
-          { boxShadow: '0 24px 70px rgba(8,43,69,0.16), 0 0 0 1px rgba(242,169,0,0.45)', duration: 0.2 },
+          { boxShadow: '0 0 0 1px rgba(201,59,56,0)' },
+          { boxShadow: '0 24px 70px rgba(24,54,88,0.16), 0 0 0 1px rgba(201,59,56,0.45)', duration: 0.2 },
           0.76
         )
         .to({}, { duration: 0.18 });

@@ -18,6 +18,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'wouter'],
+          'gsap-vendor': ['gsap'],
+          'icons-vendor': ['lucide-react'],
+        },
+      },
+    },
   },
   server: {
     port: 3000,
